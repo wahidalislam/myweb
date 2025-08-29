@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Parallax Portfolio</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .parallax {
+            height: 100vh;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .parallax-1 {
+            background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+        }
+
+        .parallax-2 {
+            background-image: url('https://images.unsplash.com/photo-1516321310768-77f0f5b2e3b5');
+        }
+
+        .parallax-3 {
+            background-image: url('https://images.unsplash.com/photo-1497366210540-3b5a66c88e4a');
+        }
+
+        .content {
+            min-height: 50vh;
+            padding: 50px;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .portfolio-item {
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll; /* Parallax disabled on mobile for performance */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="parallax parallax-1">
+        <h1>Welcome to My Portfolio</h1>
+    </div>
+
+    <!-- About Section -->
+    <div class="content">
+        <h2>About Me</h2>
+        <p>I'm a passionate web developer with expertise in creating dynamic and visually appealing websites. My goal is to craft engaging user experiences.</p>
+    </div>
+
+    <!-- Portfolio Section -->
+    <div class="parallax parallax-2">
+        <h1>My Projects</h1>
+    </div>
+    <div class="content">
+        <h2>Portfolio</h2>
+        <div class="portfolio-item">
+            <h3>Project 1: E-Commerce Site</h3>
+            <p>Developed a responsive e-commerce platform with a modern UI/UX design.</p>
+        </div>
+        <div class="portfolio-item">
+            <h3>Project 2: Blog Platform</h3>
+            <p>Created a dynamic blog with interactive features and SEO optimization.</p>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="parallax parallax-3">
+        <h1>Contact Me</h1>
+    </div>
+    <div class="content">
+        <h2>Get in Touch</h2>
+        <p>Reach out for collaboration or inquiries at <a href="mailto:example@email.com">example@email.com</a>.</p>
+    </div>
+
+    <script>
+        // Optional: Add subtle scroll animation for non-parallax content
+        window.addEventListener('scroll', function() {
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(content => {
+                const rect = content.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    content.style.opacity = '1';
+                    content.style.transform = 'translateY(0)';
+                } else {
+                    content.style.opacity = '0';
+                    content.style.transform = 'translateY(50px)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
